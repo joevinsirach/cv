@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joevin SIRACH · Curriculum Vitae</title>
+  <meta name="description" content="CV de Joevin SIRACH, designer basé à Lyon : parcours, collaborations avec des marques et logiciels maîtrisés.">
+  <meta property="og:title" content="Joevin SIRACH · Curriculum Vitae">
+  <meta property="og:description" content="Parcours, collaborations et logiciels.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="topbar__name" data-bind="name"></span>
+    <button class="topbar__print" type="button" onclick="window.print()">Télécharger en PDF</button>
+  </header>
+
+  <main>
+    <section class="slide" id="parcours" aria-labelledby="t-parcours">
+      <h2 class="slide__title" id="t-parcours">Curriculum Vitae</h2>
+      <div class="timeline" id="timeline">
+        <div class="timeline__tooltip" id="tooltip" role="status" hidden></div>
+      </div>
+      <ol class="sr-only" id="timeline-list"></ol>
+    </section>
+
+    <section class="slide" id="logiciels" aria-labelledby="t-logiciels">
+      <h2 class="slide__title" id="t-logiciels">Logiciels</h2>
+      <div class="radar" id="radar"></div>
+    </section>
+
+    <section class="slide" id="contact" aria-labelledby="t-contact">
+      <h2 class="slide__title" id="t-contact">Merci</h2>
+      <div class="contact">
+        <div class="contact__card">
+          <div class="contact__qr">
+            <span class="contact__glow" aria-hidden="true"></span>
+            <img id="qr" alt="QR code de contact" width="300" height="300">
+          </div>
+          <address class="contact__info" id="contact-info"></address>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
