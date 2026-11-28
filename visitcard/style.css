@@ -1,0 +1,176 @@
+:root {
+  --ink: #111;
+  --glass: rgba(255, 255, 255, .42);
+  --rainbow: #ffb3c7, #ffd6a5, #fdffb6, #caffbf, #9bf6ff, #a0c4ff, #bdb2ff, #ffc6ff, #ffb3c7;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  min-height: 100svh;
+  background: #eef0f7;
+  color: var(--ink);
+  font-family: "Barlow", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Fond holographique */
+
+.holo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 40% at 85% 15%, rgba(255, 214, 165, .55), transparent 70%),
+    radial-gradient(50% 35% at 10% 90%, rgba(189, 178, 255, .45), transparent 70%),
+    linear-gradient(180deg, #f3eef4 0%, #eceff8 55%, #f1f1f6 100%);
+}
+
+.holo__arc {
+  position: absolute;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--rainbow));
+  -webkit-mask: radial-gradient(closest-side, transparent 64%, #000 72%, #000 86%, transparent 96%);
+  mask: radial-gradient(closest-side, transparent 64%, #000 72%, #000 86%, transparent 96%);
+  filter: blur(22px) saturate(1.15);
+  opacity: .85;
+  animation: shimmer 18s linear infinite;
+}
+
+.holo__arc--a { width: 170vmax; height: 170vmax; left: -55vmax; top: -125vmax; }
+.holo__arc--b { width: 120vmax; height: 120vmax; left: -95vmax; top: 15vmax; opacity: .7; animation-duration: 26s; animation-direction: reverse; }
+
+.holo__grain {
+  position: absolute;
+  inset: 0;
+  opacity: .5;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes shimmer { to { filter: blur(22px) saturate(1.15) hue-rotate(360deg); } }
+
+/* Carte */
+
+.card {
+  width: min(100%, 420px);
+  margin: 0 auto;
+  padding: max(48px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card__qr {
+  width: min(64vw, 270px);
+  aspect-ratio: 1;
+  color: #000;
+}
+
+.card__qr svg { display: block; width: 100%; height: 100%; }
+
+.brand {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand__mark { width: min(62vw, 250px); height: auto; }
+
+.brand__word {
+  margin: 14px 0 0;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: .14em;
+}
+
+.brand__word b { font-weight: 600; }
+
+.card__name {
+  margin: 34px 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 14px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--ink);
+  font: 400 16px "Barlow", system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s, background .2s;
+}
+
+.btn:hover { background: rgba(255, 255, 255, .65); }
+.btn:active { transform: scale(.98); }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.btn svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn--primary {
+  justify-content: center;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.btn--primary:hover { background: #2a2a2a; }
+
+.links {
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.card__foot {
+  margin: 26px 0 0;
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+  letter-spacing: .06em;
+}
+
+.card__foot a, .card__foot button {
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo__arc { animation: none; }
+}

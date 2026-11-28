@@ -7,13 +7,18 @@
 // affiché en texte avec la police `font` : "sans" (défaut), "serif" ou "script".
 
 window.CV = {
+  // Sert aussi à la carte de visite (/visitcard) et au QR code « ajouter le contact ».
   person: {
     name: "Joevin SIRACH",
+    firstName: "Joevin",
+    lastName: "SIRACH",
+    company: "JSD Global Design",
     email: "joevinsirach@gmail.com",
     phone: "+33 7 69 59 62 00",
     links: ["https://jsdglobaldesign.fr/", "https://www.behance.net/joevin"],
-    city: "Lyon, FRANCE",
-    qr: "assets/qr.png",
+    city: "Lyon",
+    country: "France",
+    cvUrl: "https://joevinsirach.github.io/cv/",
   },
 
   timeline: {

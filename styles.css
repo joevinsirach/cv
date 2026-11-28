@@ -183,14 +183,15 @@ body {
   aspect-ratio: 1;
 }
 
-.contact__qr img {
+.contact__qr a {
   position: relative;
   display: block;
   width: 100%;
   height: 100%;
-  image-rendering: pixelated;
-  mix-blend-mode: multiply;
+  color: #000;
 }
+
+.contact__qr svg { display: block; width: 100%; height: 100%; }
 
 .contact__glow {
   position: absolute;

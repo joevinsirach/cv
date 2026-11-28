@@ -64,7 +64,7 @@
   function renderContact() {
     const p = CV.person;
     document.querySelectorAll('[data-bind="name"]').forEach((n) => (n.textContent = p.name));
-    document.getElementById("qr").src = p.qr;
+    document.getElementById("qr").innerHTML = Contact.qrSvg(Contact.vcard(p), `QR code : ajouter ${p.name} aux contacts`);
 
     const info = document.getElementById("contact-info");
     const block = (...children) => {
@@ -84,7 +84,7 @@
       link(`tel:${p.phone.replace(/\s/g, "")}`, p.phone),
       ...p.links.map((url) => Object.assign(link(url, url), { target: "_blank", rel: "noopener" }))
     );
-    block(text(p.city));
+    block(text(`${p.city}, ${p.country.toUpperCase()}`));
   }
 
   /* Timeline */

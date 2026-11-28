@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Joevin SIRACH · Carte de visite</title>
+  <meta name="description" content="Carte de visite de Joevin SIRACH, JSD Global Design. Scannez le QR code pour ajouter le contact.">
+  <meta property="og:title" content="Joevin SIRACH · JSD Global Design">
+  <meta property="og:description" content="Ajoutez mon contact en un scan.">
+  <meta name="theme-color" content="#eef0f7">
+  <link rel="apple-touch-icon" href="../assets/jsd-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="holo" aria-hidden="true">
+    <span class="holo__arc holo__arc--a"></span>
+    <span class="holo__arc holo__arc--b"></span>
+    <span class="holo__grain"></span>
+  </div>
+
+  <main class="card">
+    <div class="card__qr" id="qr"></div>
+
+    <div class="brand">
+      <img class="brand__mark" src="../assets/jsd-logo.png" alt="JSD" width="1200" height="716">
+      <p class="brand__word">global<b>Design</b></p>
+    </div>
+
+    <h1 class="card__name" id="name"></h1>
+
+    <button class="btn btn--primary" type="button" id="save">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>
+      Ajouter à mes contacts
+    </button>
+
+    <ul class="links" id="links"></ul>
+
+    <p class="card__foot">
+      <a href="../">Voir mon CV</a>
+      <button type="button" id="share" hidden>Partager</button>
+    </p>
+  </main>
+
+  <script src="../data.js"></script>
+  <script src="../assets/vendor/qrcode.js"></script>
+  <script src="../assets/contact.js"></script>
+  <script src="card.js"></script>
+</body>
+</html>
