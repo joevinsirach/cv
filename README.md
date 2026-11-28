@@ -30,7 +30,7 @@ Le site se met à jour tout seul en une minute environ.
 
 ## Carte de visite
 
-https://joevinsirach.github.io/cv/visitcard/ : QR code « ajouter le contact » (vCard), bouton de téléchargement de la fiche contact et liens directs (appel, email, sites, plan).
+https://joevinsirach.github.io/visitcard/ (repo [visitcard](https://github.com/joevinsirach/visitcard)) : QR code « ajouter le contact » (vCard), bouton de téléchargement de la fiche contact et liens directs (appel, email, sites, plan).
 
 Le QR code (aussi celui de la page « Merci » du CV) est généré à partir de `person` dans `data.js` : modifier une coordonnée met tout à jour.
 

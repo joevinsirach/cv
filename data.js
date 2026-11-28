@@ -19,6 +19,7 @@ window.CV = {
     city: "Lyon",
     country: "France",
     cvUrl: "https://joevinsirach.github.io/cv/",
+    cardUrl: "https://joevinsirach.github.io/visitcard/",
   },
 
   timeline: {

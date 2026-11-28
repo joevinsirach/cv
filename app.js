@@ -64,6 +64,7 @@
   function renderContact() {
     const p = CV.person;
     document.querySelectorAll('[data-bind="name"]').forEach((n) => (n.textContent = p.name));
+    document.getElementById("qr").href = p.cardUrl;
     document.getElementById("qr").innerHTML = Contact.qrSvg(Contact.vcard(p), `QR code : ajouter ${p.name} aux contacts`);
 
     const info = document.getElementById("contact-info");
