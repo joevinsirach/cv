@@ -30,7 +30,7 @@ window.CV = {
       { name: "Ville de Lyon", start: "2015-09", end: "2015-10", level: 337, logo: "assets/logos/ville-de-lyon.png", logoHeight: 30 },
       { name: "Groupe SEB", start: "2016-01", end: "2016-12", level: 246, logo: "assets/logos/groupe-seb.png", logoHeight: 40 },
       { name: "myKamie", start: "2017-03", end: "2017-12", level: 342, logo: "assets/logos/mykamie.png", logoHeight: 24 },
-      { name: "PMP", start: "2020-08", end: null, level: 311, logo: "assets/logos/pmp.png", logoHeight: 16, note: "(clothing brand for an influencer)" },
+      { name: "PMP", start: "2020-08", end: null, level: 311, logo: "assets/logos/pmp.png", logoHeight: 20, note: "(clothing brand for an influencer)" },
     ],
 
     // Sous l'axe : collaborations / projets clients
@@ -47,12 +47,12 @@ window.CV = {
       { name: "WaterFlush", start: "2023-07", end: "2023-07", level: 117, logo: "assets/logos/waterflush.png", logoHeight: 40 },
 
       // Dates estimées, à corriger
-      { name: "SEPHORA", start: "2024-04", end: "2024-05", font: "sans" },
-      { name: "VUSE", start: "2024-08", end: "2024-09", font: "sans" },
-      { name: "VELO", start: "2024-12", end: "2025-01", font: "sans" },
-      { name: "Delichoc", start: "2025-05", end: "2025-06", font: "serif" },
-      { name: "Kinder", start: "2025-10", end: "2025-11", font: "sans" },
-      { name: "Lillet", start: "2026-03", end: "2026-04", font: "script" },
+      { name: "Sephora", start: "2024-04", end: "2024-05", logo: "assets/logos/sephora.png", logoHeight: 17 },
+      { name: "Vuse", start: "2024-08", end: "2024-09", logo: "assets/logos/vuse.png", logoHeight: 24 },
+      { name: "Velo", start: "2024-12", end: "2025-01", logo: "assets/logos/velo.png", logoHeight: 24 },
+      { name: "DéliChoc", start: "2025-05", end: "2025-06", logo: "assets/logos/delichoc.png", logoHeight: 28 },
+      { name: "Kinder", start: "2025-10", end: "2025-11", logo: "assets/logos/kinder.png", logoHeight: 28 },
+      { name: "Lillet", start: "2026-03", end: "2026-04", logo: "assets/logos/lillet.png", logoHeight: 36 },
     ],
   },
 
