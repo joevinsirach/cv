@@ -5,6 +5,7 @@
   const MW = 15;
   const BW = 13;
   const SPIKE = 35;
+  const PAD = 7;
   const BAND_UP = 28;
   const BAND_DOWN = 15;
   const GAP = 10;
@@ -131,19 +132,21 @@
         parts.push({ type: "note", text: item.note, h: 13, w: measure(item.note, (t) => t.setAttribute("class", "tl-note")) });
       }
       const labelW = parts.reduce((sum, p) => sum + p.w, 0) + GAP * (parts.length - 1);
-      return { ...item, id, side, s, e, parts, labelW, labelH: Math.max(...parts.map((p) => p.h)) };
+      const labelH = Math.max(...parts.map((p) => p.h));
+      return { ...item, id, side, s, e, parts, labelW, labelH, spike: Math.max(SPIKE, labelH + 2 * PAD) };
     };
 
+    // The label sits in the notch beside the first (longer) bar, PAD away from every bar.
     const geometry = (it, level) => {
       const x0 = it.s * MW;
       const x1 = (it.e + 1) * MW;
-      const lx = x0 + MW + 3;
+      const lx = x0 + MW + PAD;
       return {
         bars: [
-          { x0, x1: x0 + MW, d: level + SPIKE },
+          { x0, x1: x0 + MW, d: level + it.spike },
           { x0: x0 + MW, x1, d: level },
         ],
-        label: { x0: lx, x1: lx + it.labelW, d0: level + SPIKE - Math.max(it.labelH, SPIKE), d1: level + SPIKE },
+        label: { x0: lx - PAD, x1: lx + it.labelW + PAD, d0: level, d1: level + it.spike + PAD },
       };
     };
 
@@ -162,14 +165,13 @@
     const layout = (items) => {
       const placed = [];
       for (const it of [...items].sort((a, b) => a.s - b.s)) {
-        if (it.level == null) {
-          it.level = 50;
-          for (let lvl = 340; lvl >= 50; lvl -= 5) {
-            if (!collides(geometry(it, lvl), placed)) {
-              it.level = lvl;
-              break;
-            }
-          }
+        const free = (lvl) => !collides(geometry(it, lvl), placed);
+        if (it.level == null || !free(it.level)) {
+          const preferred = it.level ?? 340;
+          const candidates = [];
+          for (let lvl = 45; lvl <= 480; lvl += 5) candidates.push(lvl);
+          candidates.sort((a, b) => Math.abs(a - preferred) - Math.abs(b - preferred));
+          it.level = candidates.find(free) ?? preferred;
         }
         it.geo = geometry(it, it.level);
         placed.push(it);
@@ -187,8 +189,8 @@
     const endIdx = Math.max(NOW, ...items.map((i) => i.e), lastLabel) + 1;
     const X = (idx) => (idx - startIdx) * MW;
 
-    const maxUp = Math.max(BAND_UP, ...above.map((i) => i.level + SPIKE + Math.max(0, i.labelH - SPIKE)));
-    const maxDown = Math.max(BAND_DOWN + 20, ...below.map((i) => i.level + SPIKE + 6));
+    const maxUp = Math.max(BAND_UP, ...above.map((i) => i.level + i.spike));
+    const maxDown = Math.max(BAND_DOWN + 20, ...below.map((i) => i.level + i.spike + PAD));
     const width = X(endIdx + 1);
 
     const svg = el("svg", {
@@ -210,10 +212,10 @@
       const b = covering(below, m);
       const x = X(m) + 1;
 
-      const up = a ? (m === a.s ? a.level + SPIKE : a.level) : BAND_UP;
+      const up = a ? (m === a.s ? a.level + a.spike : a.level) : BAND_UP;
       el("rect", { class: "tl-bar", x, y: -up, width: BW, height: up, fill: a ? shade(a, m) : mix(0), "data-item": a ? a.id : "" }, barsLayer);
 
-      const down = b ? (m === b.s ? b.level + SPIKE : b.level) : a ? 0 : BAND_DOWN;
+      const down = b ? (m === b.s ? b.level + b.spike : b.level) : a ? 0 : BAND_DOWN;
       if (down) {
         el("rect", { class: "tl-bar", x, y: 0, width: BW, height: down, fill: b ? shade(b, m) : mix(0), "data-item": b ? b.id : "" }, barsLayer);
       }
@@ -228,30 +230,31 @@
 
     for (const it of items) {
       const g = el("g", { class: "tl-item", tabindex: 0, "data-item": it.id }, labelsLayer);
-      const edge = it.level + SPIKE;
-      const sign = it.side === "above" ? -1 : 1;
-      const tip = sign * edge;
+      const edge = it.level + it.spike;
+      const isAbove = it.side === "above";
 
       el("rect", {
         x: X(it.s),
-        y: Math.min(0, tip),
-        width: Math.max(X(it.e + 1) - X(it.s), MW + 3 + it.labelW),
+        y: isAbove ? -edge : 0,
+        width: Math.max(X(it.e + 1) - X(it.s), MW + PAD + it.labelW),
         height: edge,
         fill: "transparent",
       }, g);
 
-      let cx = X(it.s) + MW + 3;
+      // Parts hug the outer edge of the notch: top-aligned above the axis, bottom-aligned below.
+      const outer = isAbove ? -edge + PAD : edge - PAD;
       const firstH = it.parts[0].h;
+      let cx = X(it.s) + MW + PAD;
       for (const p of it.parts) {
-        const top = it.side === "above" ? tip + 1 : tip - p.h;
+        const top = isAbove ? outer : outer - p.h;
         if (p.type === "img") {
           el("image", { href: p.src, x: cx, y: top, width: p.w, height: p.h }, g);
         } else if (p.type === "word") {
-          const t = el("text", { class: "tl-word", x: cx, y: it.side === "above" ? tip + p.h + 1 : tip - 4 }, g);
+          const t = el("text", { class: "tl-word", x: cx, y: top + p.h }, g);
           styleWord(t, p.f);
           t.textContent = p.text;
         } else {
-          const y = it.side === "above" ? tip + firstH : tip - firstH + 12;
+          const y = isAbove ? outer + firstH : outer - firstH + 11;
           el("text", { class: "tl-note", x: cx, y }, g).textContent = p.text;
         }
         cx += p.w + GAP;
