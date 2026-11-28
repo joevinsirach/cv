@@ -272,29 +272,36 @@
         if (i) tooltip.appendChild(document.createElement("br"));
         tooltip.appendChild(i ? document.createTextNode(line) : Object.assign(document.createElement("strong"), { textContent: line }));
       });
-      tooltip.style.left = `${x}px`;
-      tooltip.style.top = `${y}px`;
       tooltip.hidden = false;
+
+      const margin = 10;
+      const offset = 14;
+      const { width, height } = tooltip.getBoundingClientRect();
+      const left = Math.min(Math.max(x - width / 2, margin), window.innerWidth - width - margin);
+      let top = y - height - offset;
+      if (top < margin) top = y + offset + 8;
+      top = Math.min(top, window.innerHeight - height - margin);
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
     };
     const setActive = (it) => {
       container.classList.toggle("is-hovering", !!it);
       container.querySelectorAll("[data-item]").forEach((n) => n.classList.toggle("is-active", !!it && n.dataset.item === String(it.id)));
       if (!it) tooltip.hidden = true;
     };
-    const local = (clientX, clientY) => {
-      const r = container.getBoundingClientRect();
-      return [clientX - r.left + container.scrollLeft, clientY - r.top];
-    };
+    const hide = () => setActive(null);
+    window.addEventListener("scroll", hide, { passive: true });
+    container.addEventListener("scroll", hide, { passive: true });
 
     labelsLayer.querySelectorAll(".tl-item").forEach((g) => {
       const it = items.find((i) => String(i.id) === g.dataset.item);
       g.addEventListener("pointerenter", () => setActive(it));
-      g.addEventListener("pointermove", (e) => showTooltip(it, ...local(e.clientX, e.clientY)));
+      g.addEventListener("pointermove", (e) => showTooltip(it, e.clientX, e.clientY));
       g.addEventListener("pointerleave", () => setActive(null));
       g.addEventListener("focus", () => {
         setActive(it);
         const r = g.getBoundingClientRect();
-        showTooltip(it, ...local(r.left + r.width / 2, r.top));
+        showTooltip(it, r.left + r.width / 2, r.top);
       });
       g.addEventListener("blur", () => setActive(null));
     });
