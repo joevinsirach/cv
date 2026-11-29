@@ -18,6 +18,9 @@ window.Contact = (() => {
       .filter(Boolean)
       .join("\r\n");
 
+  const escAttr = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
   const qrSvg = (text, label) => {
     const qr = qrcode(0, "M");
     qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
@@ -28,7 +31,7 @@ window.Contact = (() => {
     for (let y = 0; y < n; y++) {
       for (let x = 0; x < n; x++) if (qr.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`;
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="${label}"><path d="${d}" fill="currentColor"/></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" role="img" aria-label="${escAttr(label)}"><path d="${d}" fill="currentColor"/></svg>`;
   };
 
   const download = (p) => {
