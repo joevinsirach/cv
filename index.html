@@ -4,36 +4,90 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joevin SIRACH · Curriculum Vitae</title>
-  <meta name="description" content="CV de Joevin SIRACH, designer basé à Lyon : parcours, collaborations avec des marques et logiciels maîtrisés.">
+  <meta name="description" content="CV de Joevin SIRACH, designer à Lyon (JSD Global Design) : parcours, collaborations avec des marques et logiciels maîtrisés.">
+  <meta name="author" content="Joevin SIRACH">
+  <meta name="theme-color" content="#faf7e6">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://joevinsirach.github.io/cv/">
+
   <meta property="og:title" content="Joevin SIRACH · Curriculum Vitae">
-  <meta property="og:description" content="Parcours, collaborations et logiciels.">
+  <meta property="og:description" content="CV de Joevin SIRACH, designer à Lyon (JSD Global Design) : parcours, collaborations avec des marques et logiciels maîtrisés.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joevinsirach.github.io/cv/">
+  <meta property="og:image" content="https://joevinsirach.github.io/cv/assets/og.png">
+  <meta property="og:image:alt" content="Joevin SIRACH — Curriculum Vitae, designer à Lyon">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Joevin SIRACH">
+  <meta property="profile:first_name" content="Joevin">
+  <meta property="profile:last_name" content="SIRACH">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Joevin SIRACH · Curriculum Vitae">
+  <meta name="twitter:description" content="CV de Joevin SIRACH, designer à Lyon (JSD Global Design) : parcours, collaborations avec des marques et logiciels maîtrisés.">
+  <meta name="twitter:image" content="https://joevinsirach.github.io/cv/assets/og.png">
+  <meta name="twitter:image:alt" content="Joevin SIRACH — Curriculum Vitae, designer à Lyon">
+
   <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/icons/logo192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/icons/logo192.png">
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,110..125,600..800;1,100,400&family=Bodoni+Moda:ital,wght@1,700&family=Great+Vibes&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Joevin SIRACH",
+    "givenName": "Joevin",
+    "familyName": "SIRACH",
+    "jobTitle": "Designer",
+    "url": "https://joevinsirach.github.io/cv/",
+    "image": "https://joevinsirach.github.io/cv/assets/og.png",
+    "email": "mailto:joevinsirach@gmail.com",
+    "telephone": "+33 7 69 59 62 00",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lyon",
+      "addressCountry": "FR"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "JSD Global Design",
+      "url": "https://jsdglobaldesign.fr/"
+    },
+    "sameAs": [
+      "https://jsdglobaldesign.fr/",
+      "https://www.behance.net/joevin"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="topbar">
-    <span class="topbar__name" data-bind="name"></span>
-    <button class="topbar__print" type="button" onclick="window.print()">Télécharger en PDF</button>
+    <h1 class="topbar__name" data-bind="name"></h1>
+    <button class="topbar__print" type="button" aria-label="Télécharger le CV en PDF">
+      <span class="topbar__print-full">Télécharger en PDF</span>
+      <span class="topbar__print-short" aria-hidden="true">PDF</span>
+    </button>
   </header>
 
-  <main>
+  <main id="contenu">
     <section class="slide" id="parcours" aria-labelledby="t-parcours">
       <h2 class="slide__title" id="t-parcours">Curriculum Vitae</h2>
       <div class="timeline" id="timeline"></div>
-      <div class="timeline__tooltip" id="tooltip" role="status" hidden></div>
+      <div class="timeline__tooltip" id="tooltip" role="tooltip" hidden></div>
       <ol class="sr-only" id="timeline-list"></ol>
     </section>
 
     <section class="slide" id="logiciels" aria-labelledby="t-logiciels">
       <h2 class="slide__title" id="t-logiciels">Logiciels</h2>
       <div class="radar" id="radar"></div>
+      <ul class="sr-only" id="radar-list"></ul>
     </section>
 
     <section class="slide" id="contact" aria-labelledby="t-contact">

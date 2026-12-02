@@ -44,4 +44,6 @@ puis ouvrir http://localhost:8765.
 
 ## PDF
 
-Le bouton « Télécharger en PDF » (ou Cmd+P) imprime le CV en 3 pages au format du PDF d'origine.
+Le bouton « Télécharger en PDF » (ou Cmd+P / Ctrl+P) exporte le CV en 3 pages **A4 paysage**, avec marges, couleurs conservées, nom sur chaque page et bouton d’impression masqué.
+
+Dans Chrome : Imprimer → Destination « Enregistrer au format PDF », format A4, paysage, décocher « En-têtes et pieds de page ».

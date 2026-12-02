@@ -61,6 +61,6 @@ window.CV = {
     { name: "Render", tools: ["Keyshot", "VRay"], level: 0.97 },
     { name: "3D", tools: ["Rhinoceros", "Blender", "3DS Max"], level: 0.95 },
     { name: "2D", tools: ["Photoshop", "Illustrator", "InDesign"], level: 0.84 },
-    { name: "Video", tools: ["After Effect", "Final Cut Pro"], level: 0.47 },
+    { name: "Video", tools: ["After Effects", "Final Cut Pro"], level: 0.47 },
   ],
 };

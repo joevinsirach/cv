@@ -19,6 +19,8 @@
 
   const today = new Date();
   const NOW = today.getFullYear() * 12 + today.getMonth();
+  const reducedMotion =
+    typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const el = (tag, attrs = {}, parent) => {
     const node = document.createElementNS(NS, tag);
@@ -65,8 +67,16 @@
   function renderContact() {
     const p = CV.person;
     document.querySelectorAll('[data-bind="name"]').forEach((n) => (n.textContent = p.name));
-    document.getElementById("qr").href = p.cardUrl;
-    document.getElementById("qr").innerHTML = Contact.qrSvg(Contact.vcard(p), `QR code : ajouter ${p.name} aux contacts`);
+
+    const qr = document.getElementById("qr");
+    qr.href = p.cardUrl;
+    qr.setAttribute(
+      "aria-label",
+      `Carte de visite de ${p.name} (QR code pour ajouter aux contacts)`
+    );
+    qr.innerHTML = Contact.qrSvg(Contact.vcard(p), `QR code : ajouter ${p.name} aux contacts`);
+    const qrSvg = qr.querySelector("svg");
+    if (qrSvg) qrSvg.setAttribute("aria-hidden", "true");
 
     const info = document.getElementById("contact-info");
     const block = (...children) => {
@@ -77,14 +87,18 @@
       });
       info.appendChild(para);
     };
-    const link = (href, text) => Object.assign(document.createElement("a"), { href, textContent: text });
+    const link = (href, text, attrs = {}) =>
+      Object.assign(document.createElement("a"), { href, textContent: text }, attrs);
     const text = (t) => document.createTextNode(t);
+    const displayUrl = (url) => url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
 
     block(text(p.name));
     block(
       link(`mailto:${p.email}`, p.email),
       link(`tel:${p.phone.replace(/\s/g, "")}`, p.phone),
-      ...p.links.map((url) => Object.assign(link(url, url), { target: "_blank", rel: "noopener" }))
+      ...p.links.map((url) =>
+        link(url, displayUrl(url), { target: "_blank", rel: "noopener noreferrer" })
+      )
     );
     block(text(`${p.city}, ${p.country.toUpperCase()}`));
   }
@@ -100,7 +114,10 @@
     const all = [...experiences, ...collaborations];
     const ratios = Object.fromEntries(await Promise.all([...new Set(all.flatMap((i) => asArray(i.logo)))].map(loadRatio)));
     await Promise.all(Object.values(FONTS).map((f) => document.fonts.load(`${f.style} ${f.weight} ${f.size}px "${f.family}"`)));
-    await document.fonts.ready;
+    await Promise.race([
+      document.fonts.ready,
+      new Promise((resolve) => setTimeout(resolve, 1500)),
+    ]);
 
     const measurer = el("svg", { width: 0, height: 0, style: "position:absolute;visibility:hidden" });
     document.body.appendChild(measurer);
@@ -195,7 +212,7 @@
 
     const svg = el("svg", {
       viewBox: `-4 ${-maxUp - 16} ${width + 8} ${maxUp + maxDown + 32}`,
-      role: "img",
+      role: "group",
       "aria-label": "Frise chronologique du parcours et des collaborations",
     });
     container.prepend(svg);
@@ -248,7 +265,7 @@
       for (const p of it.parts) {
         const top = isAbove ? outer : outer - p.h;
         if (p.type === "img") {
-          el("image", { href: p.src, x: cx, y: top, width: p.w, height: p.h }, g);
+          el("image", { href: p.src, x: cx, y: top, width: p.w, height: p.h, "aria-hidden": "true" }, g);
         } else if (p.type === "word") {
           const t = el("text", { class: "tl-word", x: cx, y: top + p.h }, g);
           styleWord(t, p.f);
@@ -286,12 +303,20 @@
     };
     const setActive = (it) => {
       container.classList.toggle("is-hovering", !!it);
-      container.querySelectorAll("[data-item]").forEach((n) => n.classList.toggle("is-active", !!it && n.dataset.item === String(it.id)));
+      container.querySelectorAll("[data-item]").forEach((n) => {
+        const on = !!it && n.dataset.item === String(it.id);
+        n.classList.toggle("is-active", on);
+        if (n.classList.contains("tl-item")) {
+          if (on) n.setAttribute("aria-describedby", "tooltip");
+          else n.removeAttribute("aria-describedby");
+        }
+      });
       if (!it) tooltip.hidden = true;
     };
     const hide = () => setActive(null);
     window.addEventListener("scroll", hide, { passive: true });
     container.addEventListener("scroll", hide, { passive: true });
+    window.addEventListener("beforeprint", hide);
 
     labelsLayer.querySelectorAll(".tl-item").forEach((g) => {
       const it = items.find((i) => String(i.id) === g.dataset.item);
@@ -300,6 +325,11 @@
       g.addEventListener("pointerleave", () => setActive(null));
       g.addEventListener("focus", () => {
         setActive(it);
+        g.scrollIntoView({
+          inline: "nearest",
+          block: "nearest",
+          behavior: reducedMotion ? "auto" : "smooth",
+        });
         const r = g.getBoundingClientRect();
         showTooltip(it, r.left + r.width / 2, r.top);
       });
@@ -313,7 +343,11 @@
       list.appendChild(li);
     }
 
-    container.scrollLeft = container.scrollWidth;
+    const jumpToNow = () => {
+      container.scrollLeft = container.scrollWidth;
+    };
+    jumpToNow();
+    requestAnimationFrame(jumpToNow);
   }
 
   /* Radar */
@@ -330,6 +364,7 @@
     const poly = (fn) => data.map((d, i) => fn(d, i).map((v) => v.toFixed(1)).join(",")).join(" ");
 
     const svg = el("svg", { viewBox: "110 40 804 540", role: "img", "aria-label": "Niveau de maîtrise des logiciels" }, host);
+    const radarList = document.getElementById("radar-list");
     const filter = el("filter", { id: "soft", x: "-20%", y: "-20%", width: "140%", height: "140%" }, el("defs", {}, svg));
     el("feGaussianBlur", { stdDeviation: 3.5 }, filter);
 
@@ -351,15 +386,31 @@
         el("tspan", { class: "radar__tool", x, dy: j ? 13 : 24 }, t).textContent = tool;
       });
       el("title", {}, t).textContent = `${d.name} : ${Math.round(d.level * 100)} %`;
+      if (radarList) {
+        const li = document.createElement("li");
+        li.textContent = `${d.name} (${Math.round(d.level * 100)} %) : ${d.tools.join(", ")}`;
+        radarList.appendChild(li);
+      }
     });
 
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (host.classList.add("is-visible"), io.disconnect())),
-      { threshold: 0.35 }
-    );
-    io.observe(host);
-    window.addEventListener("beforeprint", () => host.classList.add("is-visible"));
+    const revealRadar = () => host.classList.add("is-visible");
+    if (reducedMotion) {
+      revealRadar();
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && (revealRadar(), io.disconnect())),
+        { threshold: 0.35 }
+      );
+      io.observe(host);
+    }
+    window.addEventListener("beforeprint", revealRadar);
+    if (typeof matchMedia === "function") {
+      matchMedia("print").addEventListener("change", (e) => e.matches && revealRadar());
+    }
   }
+
+  const printBtn = document.querySelector(".topbar__print");
+  if (printBtn) printBtn.addEventListener("click", () => window.print());
 
   renderContact();
   renderRadar();
